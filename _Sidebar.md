@@ -11,7 +11,7 @@
 
 ---
 
-### Quick Links
+## Quick Links
 * [Repository](https://github.com/yourusername/multi-platform-bot-system)
 * [Issues](https://github.com/yourusername/multi-platform-bot-system/issues)
 * [Discussions](https://github.com/yourusername/multi-platform-bot-system/discussions)
