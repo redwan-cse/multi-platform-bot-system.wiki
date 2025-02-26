@@ -17,5 +17,3 @@
 * [Discussions](https://github.com/yourusername/multi-platform-bot-system/discussions)
 
 ---
-
-*Documentation last updated: [Current Month Year]*
