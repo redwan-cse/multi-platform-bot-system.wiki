@@ -1,5 +1,3 @@
-# Configuration Guide
-
 ## Environment Variables
 
 ### Required Environment Variables
