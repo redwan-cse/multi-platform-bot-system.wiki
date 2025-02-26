@@ -1,5 +1,3 @@
-# Deployment Guide
-
 ## Deployment Architecture
 
 ### Components
