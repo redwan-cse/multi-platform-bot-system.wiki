@@ -1,5 +1,3 @@
-# API Documentation
-
 ## REST API Endpoints
 
 ### Discord Bot Endpoints
