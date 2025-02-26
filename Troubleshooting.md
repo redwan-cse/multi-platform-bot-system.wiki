@@ -1,5 +1,3 @@
-# Troubleshooting Guide
-
 ## Common Issues and Solutions
 
 ### Lambda Function Issues
