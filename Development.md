@@ -1,5 +1,3 @@
-# Development Guide
-
 ## Getting Started
 
 ### Prerequisites
