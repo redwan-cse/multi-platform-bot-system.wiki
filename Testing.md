@@ -1,5 +1,3 @@
-# Testing Guide
-
 ## Test Structure
 
 ### Unit Tests
