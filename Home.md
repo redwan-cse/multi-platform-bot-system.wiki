@@ -1,263 +1,76 @@
-# Multi-Platform Bot System - Technical Documentation
+# Multi-Platform Bot System Wiki
 
-## System Architecture
+Welcome to the Multi-Platform Bot System wiki! This documentation will help you get started with setting up, developing, and deploying the system.
 
-### Overview
-The system is a multi-platform automation solution leveraging AWS Lambda, DynamoDB, Cloudflare Workers, and Google Cloud Storage. It provides a unified platform for managing bot interactions across Discord, Telegram, and Meta platforms (WhatsApp, Facebook, Instagram).
+## Quick Start
 
-### Core Components
+1. **Prerequisites**
+   - Node.js 22.0.0+
+   - AWS Account (Free Tier)
+   - Cloudflare Account
+   - Google Cloud Account
+   - Platform Developer Accounts (Discord, Telegram, Meta)
 
-1. **AWS Lambda Functions**
-   - `discordBot.js`: Handles Discord webhook events
-   - `telegramBot.js`: Processes Telegram bot interactions
-   - `metaBot.js`: Manages Meta platform integrations
-   - `csvExport.js`: Generates and exports interaction data
-   - `scheduledTasks.js`: Runs periodic maintenance tasks
+2. **Get Started**
+   ```bash
+   git clone https://github.com/redwan-cse/multi-platform-bot-system.git
+   cd multi-platform-bot-system
+   npm install
+   cp .env.example .env
+   ```
 
-2. **Data Storage**
-   - Primary: AWS DynamoDB
-   - Tables:
-     - `BotAutomationSystem`: Main interaction data
-     - `BotSystemBackups`: Backup metadata
+## Documentation Sections
 
-3. **Monitoring & Backup**
-   - System health monitoring via custom metrics
-   - Automated backups to Google Cloud Storage
-   - Discord webhook notifications for system events
+- [API Documentation](API) - REST endpoints and function references
+- [Configuration Guide](Configuration) - Environment and platform setup
+- [Development Guide](Development) - Code structure and contribution
+- [Testing Guide](Testing) - Writing and running tests
+- [Deployment Guide](Deployment) - Infrastructure and deployment
+- [Troubleshooting Guide](Troubleshooting) - Common issues and solutions
 
-### Core Libraries and Dependencies
+## Features
 
-```json
-{
-  "discord.js": "^14.x",
-  "grammy": "^1.x",
-  "@aws-sdk/client-dynamodb": "^3.x",
-  "@aws-sdk/lib-dynamodb": "^3.x",
-  "@google-cloud/storage": "^7.x"
-}
-```
+### Platform Support
+- Discord bot integration with command handling and ticket system
+- Telegram bot with webhook processing and automated responses
+- Meta platform support (WhatsApp, Facebook, Instagram)
+- Unified messaging and response system
 
-## Implementation Details
+### Core Functionality
+- Cross-platform user interaction tracking
+- Automated ticket management system
+- User reputation and engagement scoring
+- CSV data export functionality
+- Real-time monitoring and alerts
 
-### 1. Bot Integration Modules
+### Technical Features
+- Serverless architecture using AWS Lambda
+- DynamoDB for scalable data storage
+- Edge computing with Cloudflare Workers
+- Secure file storage using Google Cloud Storage
+- Automated backup and recovery system
+- Comprehensive monitoring and alerting
+- TypeScript type checking for improved reliability
 
-#### Discord Bot
-- Event handling for messages, commands, and interactions
-- Reputation system integration
-- Ticket management system
-- Real-time monitoring and analytics
-
-#### Telegram Bot
-- Webhook-based event processing
-- Command handling and automated responses
-- User interaction tracking
-- Message queueing and rate limiting
-
-#### Meta Platforms Bot
-- Unified handler for WhatsApp, Facebook, and Instagram
-- Platform-specific message formatting
-- Business account integration
-- Automated response system
-
-### 2. Data Management
-
-#### DynamoDB Schema
-```typescript
-interface BaseRecord {
-  id: string;
-  timestamp: string;
-  type: 'message' | 'command' | 'interaction' | 'ticket';
-  platform: 'discord' | 'telegram' | 'whatsapp' | 'facebook' | 'instagram';
-}
-
-interface UserInteraction extends BaseRecord {
-  userId: string;
-  content: string;
-  metadata: Record<string, any>;
-}
-
-interface TicketRecord extends BaseRecord {
-  status: 'open' | 'closed' | 'pending';
-  category: string;
-  priority: number;
-  responses: Array<{
-    timestamp: string;
-    content: string;
-    userId: string;
-  }>;
-}
-```
-
-### 3. Monitoring System
-
-#### Health Checks
-- CPU usage monitoring
-- Memory usage tracking
-- Response time measurements
-- Error rate calculation
-- Platform-specific health metrics
-
-#### Alerting
-- Discord webhook notifications
-- Performance degradation alerts
-- Error reporting
-- System status updates
-
-### 4. Backup System
-
-#### Backup Process
-1. Data collection from DynamoDB
-2. Compression and encryption
-3. Upload to Google Cloud Storage
-4. Metadata storage in backup table
-
-#### Recovery Process
-1. Backup selection
-2. Download and decrypt
-3. Data validation
-4. Staged restoration
-
-## Security Measures
-
-### Authentication
-- JWT-based API authentication
+### Security & Performance
+- JWT-based authentication
 - Webhook signature verification
-- Platform-specific token validation
+- Rate limiting and DDoS protection
+- Data encryption at rest and in transit
+- Performance monitoring and optimization
+- Automated error handling and recovery
 
-### Data Protection
-- At-rest encryption in DynamoDB
-- Backup encryption using AES-256
-- Secure credential management
-- Environment variable protection
+## Support
 
-### Rate Limiting
-- Platform-specific rate limits
-- DDoS protection via Cloudflare
-- Command throttling
-- Export request limiting
+Need help? Here's how to get support:
 
-## Operational Procedures
+1. Search the [Troubleshooting Guide](Troubleshooting)
+2. Check existing [GitHub Issues](https://github.com/redwan-cse/multi-platform-bot-system/issues)
+3. [Create a new issue](https://github.com/redwan-cse/multi-platform-bot-system/issues/new/choose)
 
-### Deployment
-1. Environment setup
-2. AWS Lambda deployment
-3. DynamoDB table creation
-4. Cloudflare Worker configuration
-5. Google Cloud Storage bucket setup
+## Contributing
 
-### Monitoring
-1. Health check configuration
-2. Alert threshold setup
-3. Discord webhook setup
-4. Log monitoring setup
-
-### Backup
-1. Automated weekly backups
-2. Manual backup triggers
-3. Backup verification
-4. Retention policy management
-
-## Error Handling
-
-### Global Error Handling
-- Request validation errors
-- Platform API errors
-- Database operation errors
-- Network timeout handling
-
-### Platform-Specific Errors
-- Discord rate limit handling
-- Telegram API errors
-- Meta platform error recovery
-- Storage service errors
-
-## Performance Optimization
-
-### Caching
-- DynamoDB DAX configuration
-- In-memory caching for frequent queries
-- Webhook payload caching
-- Rate limit caching
-
-### Lambda Optimization
-- Memory allocation optimization
-- Cold start minimization
-- Concurrent execution limits
-- Timeout configurations
-
-## Integration Points
-
-### External Services
-- Discord API
-- Telegram Bot API
-- Meta Platform APIs
-- Google Cloud Storage
-- AWS Services
-
-### Internal Communication
-- Lambda function triggers
-- CloudWatch Events
-- SNS/SQS integration
-- Cross-platform messaging
-
-## Development Guidelines
-
-### Code Structure
-- Modular design pattern
-- Service-oriented architecture
-- Utility function organization
-- Type definitions and interfaces
-
-### Testing
-- Unit test requirements
-- Integration test setup
-- Mocking external services
-- CI/CD pipeline integration
-
-### Documentation
-- JSDoc comments
-- API documentation
-- Configuration guides
-- Troubleshooting guides
-
-## Maintenance Procedures
-
-### Regular Tasks
-1. Log analysis
-2. Performance monitoring
-3. Backup verification
-4. Security audit
-
-### Update Procedures
-1. Dependency updates
-2. API version management
-3. Security patch application
-4. Configuration updates
-
-## Troubleshooting Guide
-
-### Common Issues
-1. Lambda timeout resolution
-2. DynamoDB capacity issues
-3. Rate limit handling
-4. Webhook delivery failures
-
-### Debug Procedures
-1. Log analysis process
-2. Error tracking
-3. Performance profiling
-4. Integration testing
-
-## Future Enhancements
-
-### Planned Features
-1. Additional platform integrations
-2. Enhanced analytics
-3. Machine learning integration
-4. Automated moderation
-
-### Scalability Plans
-1. Multi-region deployment
-2. Enhanced caching
-3. Load balancing
-4. Database sharding
+Want to contribute? Check out:
+- [Development Guide](Development)
+- [Testing Guide](Testing)
+- [Contributing Guidelines](https://github.com/redwan-cse/multi-platform-bot-system/blob/main/CONTRIBUTING.md)
